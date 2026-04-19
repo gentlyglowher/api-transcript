@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: vosk-api
+    env: python
+    plan: free
+    buildCommand: |
+      apt-get update && apt-get install -y ffmpeg wget unzip
+      pip install -r requirements.txt
+      wget -q https://alphacephei.com/vosk/models/vosk-model-small-en-us-0.15.zip
+      unzip vosk-model-small-en-us-0.15.zip
+      mv vosk-model-small-en-us-0.15 model
+      rm vosk-model-small-en-us-0.15.zip
+    startCommand: uvicorn api_vosk:app --host 0.0.0.0 --port $PORT
